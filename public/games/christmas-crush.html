@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#092b30" />
+    <title>Santa's Christmas Crush</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --night: #092b30;
+        --pine: #10443d;
+        --red: #d83d48;
+        --gold: #ffd879;
+        --cream: #fff8e8;
+        --mint: #b8f2d4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--cream);
+        font:
+          500 16px Fredoka,
+          system-ui,
+          sans-serif;
+        background: radial-gradient(
+          ellipse at 50% -10%,
+          #347266 0,
+          #123f3e 43%,
+          var(--night) 82%
+        );
+        overflow-x: hidden;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.28;
+        background-image:
+          radial-gradient(#fff 1px, transparent 1.8px),
+          radial-gradient(#b9e8f3 1px, transparent 2px);
+        background-size:
+          87px 87px,
+          137px 137px;
+        background-position:
+          5px 18px,
+          43px 57px;
+        animation: snow 18s linear infinite;
+      }
+      @keyframes snow {
+        to {
+          background-position:
+            5px 330px,
+            43px 457px;
+        }
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      .app {
+        width: min(1100px, 100%);
+        margin: auto;
+        padding: 18px clamp(12px, 3vw, 34px) 28px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand {
+        font:
+          700 clamp(28px, 5vw, 48px) "Mountains of Christmas",
+          serif;
+        color: var(--gold);
+        text-shadow:
+          0 3px 0 #7b2c37,
+          0 0 22px #ffda7855;
+      }
+      .top button,
+      .pill {
+        border: 1px solid #fff4;
+        background: #ffffff12;
+        border-radius: 999px;
+        padding: 9px 15px;
+      }
+      .hero {
+        text-align: center;
+        margin: 12px 0 18px;
+      }
+      .hero p {
+        margin: 4px;
+        color: #d4eee1;
+      }
+      .hud {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 0 auto 14px;
+        max-width: 680px;
+      }
+      .stat {
+        background: #07262ed9;
+        border: 1px solid #e5cc8955;
+        border-radius: 16px;
+        text-align: center;
+        padding: 9px;
+        box-shadow: 0 5px 18px #001a;
+      }
+      .stat span {
+        display: block;
+        color: #add6c5;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+      }
+      .stat b {
+        display: block;
+        color: var(--gold);
+        font-size: clamp(19px, 4vw, 27px);
+      }
+      .game {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 245px;
+        gap: 18px;
+        align-items: stretch;
+        max-width: 960px;
+        margin: auto;
+      }
+      .board-wrap {
+        position: relative;
+        background: linear-gradient(145deg, #e8bd67, #a86739 48%, #633928);
+        border: 5px solid #f5d78f;
+        border-radius: 24px;
+        padding: clamp(7px, 1.5vw, 14px);
+        box-shadow:
+          0 12px 34px #0007,
+          inset 0 0 0 2px #fff5;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: clamp(3px, 0.7vw, 7px);
+        aspect-ratio: 1;
+        background: #123b35;
+        border-radius: 15px;
+        padding: 8px;
+        touch-action: manipulation;
+      }
+      .tile {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 1px solid #ffffff34;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #ffffff20, #00000020);
+        font-size: clamp(23px, 5.3vw, 48px);
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          transform 0.16s,
+          filter 0.16s,
+          background 0.16s;
+        overflow: hidden;
+        text-shadow: 0 3px 2px #0005;
+      }
+      .tile:active {
+        transform: scale(0.91);
+      }
+      .tile.selected {
+        transform: scale(1.09);
+        outline: 3px solid #fff3a5;
+        z-index: 2;
+        filter: brightness(1.2);
+        box-shadow: 0 0 18px #ffe57e;
+      }
+      .tile.matched {
+        animation: pop 0.24s ease-in forwards;
+      }
+      @keyframes pop {
+        to {
+          transform: scale(0.1) rotate(30deg);
+          opacity: 0;
+        }
+      }
+      .tile.frost:after {
+        content: "❄";
+        position: absolute;
+        right: 2px;
+        top: 1px;
+        font-size: 13px;
+        color: #bff7ff;
+        text-shadow: 0 0 6px #fff;
+      }
+      .sidebar {
+        background: linear-gradient(180deg, #165149ed, #0b3338ed);
+        border: 1px solid #f9d88566;
+        border-radius: 22px;
+        padding: 17px;
+        box-shadow: 0 10px 27px #0005;
+        display: flex;
+        flex-direction: column;
+      }
+      .sidebar h2 {
+        margin: 0;
+        color: var(--gold);
+        font:
+          700 25px "Mountains of Christmas",
+          serif;
+      }
+      .goal {
+        margin: 8px 0 13px;
+        color: #d3eee1;
+        line-height: 1.4;
+      }
+      .progress {
+        height: 12px;
+        border-radius: 99px;
+        background: #031d24;
+        overflow: hidden;
+        border: 1px solid #ffffff33;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #ffcf65, #e34a52);
+        transition: width 0.3s;
+      }
+      .goal-score {
+        margin-top: 6px;
+        text-align: right;
+        color: var(--gold);
+        font-size: 13px;
+      }
+      .santa-stage {
+        flex: 1;
+        min-height: 190px;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .santa {
+        font-size: 108px;
+        filter: drop-shadow(0 8px 4px #0006);
+        animation: bob 2s ease-in-out infinite;
+        transform-origin: 50% 80%;
+      }
+      .santa.happy {
+        animation: cheer 0.7s ease-in-out 3;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-8px) rotate(2deg);
+        }
+      }
+      @keyframes cheer {
+        25% {
+          transform: translateY(-18px) rotate(-12deg) scale(1.08);
+        }
+        60% {
+          transform: translateY(-10px) rotate(12deg) scale(1.1);
+        }
+      }
+      .speech {
+        position: absolute;
+        top: 3px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        background: #fff9e9;
+        color: #294b3e;
+        padding: 9px;
+        border-radius: 13px;
+        font-size: 14px;
+        box-shadow: 0 4px 12px #0003;
+      }
+      .speech:after {
+        content: "";
+        position: absolute;
+        bottom: -7px;
+        left: 50%;
+        border-width: 8px 8px 0;
+        border-style: solid;
+        border-color: #fff9e9 transparent transparent;
+      }
+      .legend {
+        font-size: 13px;
+        color: #c5e4d6;
+        line-height: 1.5;
+        border-top: 1px solid #fff3;
+        padding-top: 12px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .controls button,
+      .primary {
+        flex: 1;
+        border: 0;
+        border-radius: 12px;
+        padding: 11px;
+        background: #d83d48;
+        box-shadow: 0 4px 0 #872a32;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .controls button.secondary {
+        background: #2e7563;
+        box-shadow: 0 4px 0 #16463d;
+      }
+      .controls button:active,
+      .primary:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #872a32;
+      }
+      .bottom {
+        text-align: center;
+        color: #9bc4b5;
+        font-size: 13px;
+        margin: 16px 0 0;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: #03191bd9;
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+      }
+      .overlay.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .card {
+        width: min(430px, 100%);
+        padding: 25px;
+        text-align: center;
+        border: 2px solid #ffe19a;
+        border-radius: 25px;
+        background: linear-gradient(160deg, #246654, #0b3537);
+        box-shadow: 0 20px 70px #0008;
+        transform: translateY(12px) scale(0.97);
+        transition: transform 0.28s;
+      }
+      .show .card {
+        transform: none;
+      }
+      .card h2 {
+        font:
+          700 38px "Mountains of Christmas",
+          serif;
+        color: var(--gold);
+        margin: 0 0 4px;
+      }
+      .reward {
+        font-size: 80px;
+        animation: bob 1.5s infinite;
+      }
+      .card p {
+        line-height: 1.5;
+        color: #d5eee2;
+      }
+      .primary {
+        width: 100%;
+        max-width: 250px;
+        font-size: 18px;
+      }
+      .confetti {
+        position: fixed;
+        z-index: 6;
+        top: -15px;
+        width: 9px;
+        height: 15px;
+        pointer-events: none;
+        animation: fall 2.5s linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(700deg);
+          opacity: 0.4;
+        }
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 25px;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        background: #fff0cd;
+        color: #25463c;
+        border-radius: 999px;
+        padding: 10px 18px;
+        z-index: 7;
+        transition: 0.2s;
+        pointer-events: none;
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 720px) {
+        .app {
+          padding: 10px 10px 18px;
+        }
+        .hero {
+          margin: 4px 0 10px;
+        }
+        .game {
+          grid-template-columns: 1fr;
+          gap: 11px;
+        }
+        .board-wrap {
+          width: min(100%, 560px);
+          margin: auto;
+        }
+        .sidebar {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 5px 10px;
+          padding: 12px 14px;
+        }
+        .sidebar h2,
+        .goal,
+        .progress,
+        .goal-score {
+          grid-column: 1;
+        }
+        .santa-stage {
+          grid-column: 2;
+          grid-row: 1/5;
+          min-height: 120px;
+          width: 115px;
+        }
+        .santa {
+          font-size: 72px;
+        }
+        .speech {
+          font-size: 11px;
+          padding: 7px;
+          top: 0;
+        }
+        .legend {
+          display: none;
+        }
+        .controls {
+          grid-column: 1/-1;
+          margin-top: 4px;
+        }
+        .board {
+          padding: 5px;
+          gap: 3px;
+        }
+        .tile {
+          border-radius: 8px;
+        }
+        .top {
+          align-items: flex-start;
+        }
+      }
+      @media (max-height: 750px) and (min-width: 721px) {
+        .app {
+          padding-top: 8px;
+        }
+        .hero {
+          margin: 4px;
+        }
+        .santa-stage {
+          min-height: 130px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div class="brand">Santa's Christmas Crush</div>
+        <button id="sound" aria-label="Toggle sound">🔊 Sound</button>
+      </header>
+      <section class="hero">
+        <p>Match festive treats, fill Santa's sack, and save Christmas!</p>
+      </section>
+      <section class="hud">
+        <div class="stat"><span>Stage</span><b id="level">1</b></div>
+        <div class="stat"><span>Moves left</span><b id="moves">24</b></div>
+        <div class="stat"><span>Gifts earned</span><b id="gifts">0 🎁</b></div>
+      </section>
+      <section class="game">
+        <div class="board-wrap">
+          <div
+            class="board"
+            id="board"
+            role="grid"
+            aria-label="Match three puzzle board"
+          ></div>
+        </div>
+        <aside class="sidebar">
+          <h2 id="stageTitle">The Toy Workshop</h2>
+          <p class="goal">
+            Collect <b id="goalNum">450</b> points to clear this stage.
+          </p>
+          <div class="progress"><i id="bar"></i></div>
+          <div class="goal-score">
+            <span id="score">0</span> / <span id="target">450</span>
+          </div>
+          <div class="santa-stage">
+            <div class="speech" id="speech">
+              Ho ho ho! Let's fill the gift sack!
+            </div>
+            <div class="santa" id="santa">🎅</div>
+          </div>
+          <div class="legend">
+            🍬 Candy · 🎄 Tree · 🔔 Bell · ⭐ Star · 🎁 Gift<br />Match 4 to
+            make a row-clearing candy!
+          </div>
+          <div class="controls">
+            <button class="secondary" id="shuffle">✨ Shuffle</button
+            ><button id="newGame">↻ New game</button>
+          </div>
+        </aside>
+      </section>
+      <p class="bottom">Made with a little Christmas magic ✨</p>
+    </main>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <div class="reward" id="reward">🎁</div>
+        <h2 id="modalTitle">Stage clear!</h2>
+        <p id="modalText">Santa has a surprise for you!</p>
+        <button class="primary" id="continue">Open your gift</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="./scripts/christmas-crush.js"></script>
+  </body>
+</html>

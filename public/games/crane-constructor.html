@@ -1,0 +1,167 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Tractor Builder: Construction Adventure</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overflow: hidden;
+        background: #bfe0ee;
+        color: #fff;
+        font:
+          800 15px system-ui,
+          sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+      #hud {
+        position: fixed;
+        top: 10px;
+        left: 8px;
+        right: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+      #hud div,
+      #task {
+        background: #10232bd4;
+        border-radius: 12px;
+        padding: 7px 12px;
+      }
+      @media (max-width: 480px) {
+        #task {
+          top: 100px !important;
+        }
+      }
+      #task {
+        position: fixed;
+        top: 58px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(430px, 94vw);
+        text-align: center;
+        color: #ffe17c;
+      }
+      #msg {
+        position: fixed;
+        top: 26%;
+        width: 100%;
+        text-align: center;
+        font: italic 900 34px system-ui;
+        color: #ffe17c;
+        text-shadow: 0 4px #6d3d12;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #msg.pop {
+        animation: p 1.1s;
+      }
+      @keyframes p {
+        0% {
+          opacity: 1;
+          transform: scale(0.4);
+        }
+        20% {
+          transform: scale(1.2);
+        }
+        80% {
+          opacity: 1;
+        }
+      }
+      #ctl {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        gap: 10px;
+      }
+      #ctl button {
+        width: 80px;
+        height: 72px;
+        border-radius: 20px;
+        border: 2px solid #fff7;
+        background: #10232be0;
+        color: #fff;
+        font: 900 22px system-ui;
+        touch-action: none;
+      }
+      #ctl button:active {
+        transform: translateY(4px);
+      }
+      #ctl #act {
+        margin-left: auto;
+        width: 132px;
+        background: #e8932a;
+      }
+      #menu {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: #07171cb8;
+        padding: 20px;
+        z-index: 2;
+      }
+      #menu h1 {
+        font: 900 clamp(38px, 9vw, 70px)/1.05 system-ui;
+        color: #ffe17c;
+        text-shadow: 0 5px #74451b;
+      }
+      #menu p {
+        max-width: 400px;
+        margin: 16px auto;
+        line-height: 1.5;
+      }
+      #start {
+        font: 900 20px system-ui;
+        padding: 14px 36px;
+        border: 0;
+        border-radius: 40px;
+        background: #ffd24a;
+        color: #2b1c08;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hud">
+      <div id="stage">Contract 1/10</div>
+      <div id="bricks">Bricks 0</div>
+      <div id="score">Score 0</div>
+      <div id="hp">❤️❤️❤️</div>
+    </div>
+    <div id="task"></div>
+    <div id="msg"></div>
+    <div id="ctl">
+      <button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button
+      ><button id="act">Jump</button>
+    </div>
+    <div id="menu">
+      <div>
+        <h1 id="title">Tractor Builder</h1>
+        <p id="copy">
+          Drive the hills and collect bricks. At the site, run the crane and
+          stack each floor neatly.<br />Arrows or A/D move, Space jumps or
+          drops, P pauses.
+        </p>
+        <button id="start">Start building</button>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./scripts/crane-constructor.js"></script>
+  </body>
+</html>

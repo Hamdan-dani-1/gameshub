@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Bull Run — Don't Look Back</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overflow: hidden;
+        background: #e8a56b;
+        color: #fff;
+        font:
+          800 16px system-ui,
+          sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+      #hud {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        justify-content: space-between;
+        text-shadow: 0 2px 4px #000;
+      }
+      #hud div {
+        background: #1b120dbb;
+        border-radius: 14px;
+        padding: 8px 14px;
+      }
+      .btn {
+        position: fixed;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        width: 110px;
+        height: 76px;
+        border-radius: 22px;
+        border: 2px solid #fff8;
+        background: #d9642a;
+        color: #fff;
+        font: 900 19px system-ui;
+        box-shadow: 0 6px #7a3216;
+        touch-action: none;
+      }
+      .btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px #7a3216;
+      }
+      #msg {
+        position: fixed;
+        top: 22%;
+        width: 100%;
+        text-align: center;
+        font: italic 900 32px system-ui;
+        color: #ffd35c;
+        text-shadow: 0 4px #7a2a10;
+        pointer-events: none;
+        opacity: 0;
+      }
+      #msg.pop {
+        animation: p 0.9s;
+      }
+      @keyframes p {
+        0% {
+          opacity: 1;
+          transform: scale(0.4);
+        }
+        25% {
+          transform: scale(1.2);
+        }
+        80% {
+          opacity: 1;
+        }
+      }
+      #menu {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: #1a0f0ab0;
+        padding: 20px;
+        z-index: 2;
+      }
+      #menu h1 {
+        font: 900 clamp(42px, 10vw, 80px)/1 system-ui;
+        color: #ffd35c;
+        text-shadow: 0 5px #9a3517;
+      }
+      #menu p {
+        max-width: 390px;
+        margin: 16px auto;
+        line-height: 1.5;
+      }
+      #start {
+        font: 900 21px system-ui;
+        padding: 14px 38px;
+        border: 0;
+        border-radius: 40px;
+        background: #ffd35c;
+        color: #2b1608;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hud">
+      <div id="hp">❤️❤️❤️</div>
+      <div>🪙 <span id="coins">0</span></div>
+      <div><span id="score">0</span> m · best <span id="best">0</span></div>
+    </div>
+    <button class="btn" id="slide" style="left: 14px">▼ Slide</button
+    ><button class="btn" id="jump" style="right: 14px">▲ Jump</button>
+    <div id="msg"></div>
+    <div id="menu">
+      <div>
+        <h1 id="title">Bull Run</h1>
+        <p id="copy">
+          Jump hurdles, pits and barrels. Slide under beams. Tap jump twice for
+          a double jump.<br />Space / ↑ jump, ↓ slide, P pause, M mute.
+        </p>
+        <button id="start">Start run</button>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./scripts/bull-runner.js"></script>
+  </body>
+</html>

@@ -1,0 +1,333 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#10261f" />
+    <title>Santa's Clawcade — Christmas Toy Crane</title>
+    <meta
+      name="claude:search"
+      content="Santa's Clawcade is a festive claw machine game. Swing the claw over a pile of Christmas toys, grab one and drop it in the prize chute to win tickets across five stages. Physics-based toys and a swinging claw, glowing neon cabinet, snow. Similar to claw crane arcade games."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #ffe073;
+        --red: #ed4055;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: #10261f;
+        color: #fff;
+        font:
+          800 16px Nunito,
+          Arial,
+          sans-serif;
+        overflow: hidden;
+        user-select: none;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .hud {
+        position: fixed;
+        inset: 0;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 14px
+          calc(12px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .logo {
+        font: clamp(17px, 4vw, 28px)/1 Bungee;
+        color: var(--gold);
+        text-shadow:
+          0 3px #7e2835,
+          0 0 20px #ffe07355;
+      }
+      .stats {
+        display: flex;
+        gap: 6px;
+      }
+      .pill {
+        min-width: 70px;
+        text-align: center;
+        padding: 6px 10px;
+        background: #0c1d18d9;
+        border: 1px solid #a4e8aa66;
+        border-radius: 13px;
+        backdrop-filter: blur(7px);
+        box-shadow: 0 5px 15px #0006;
+      }
+      .pill small {
+        display: block;
+        color: #bfe3c5;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+      .pill b {
+        font: 19px Bungee;
+        color: var(--gold);
+        display: inline-block;
+      }
+      .pill.low b {
+        color: #ff6b7d;
+        animation: pl 0.5s infinite alternate;
+      }
+      @keyframes pl {
+        to {
+          transform: scale(1.2);
+        }
+      }
+      .pop {
+        animation: pop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+      }
+      @keyframes pop {
+        40% {
+          transform: scale(1.5);
+          color: #fff;
+        }
+      }
+      .goal {
+        margin: 6px auto 0;
+        width: min(300px, 70vw);
+        height: 9px;
+        border-radius: 9px;
+        background: #07140f;
+        border: 1px solid #fff4;
+        overflow: hidden;
+      }
+      .goal i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #ff7a8a, #ed4055);
+        box-shadow: 0 0 12px #ed4055;
+        transition: width 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+      }
+      .message {
+        position: absolute;
+        top: calc(74px + env(safe-area-inset-top, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: min(450px, 88vw);
+        padding: 8px 16px;
+        text-align: center;
+        border: 1px solid #ffe07388;
+        border-radius: 999px;
+        background: #0c1d18e6;
+        color: #fff4cf;
+        font-size: 14px;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      .message.fade {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-8px);
+      }
+      .hint {
+        text-align: center;
+        font-size: 12px;
+        color: #d6efdc;
+        text-shadow: 0 2px 4px #000;
+        margin-bottom: 6px;
+      }
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        pointer-events: auto;
+      }
+      .btn {
+        min-width: 56px;
+        padding: 11px 14px;
+        border: 1px solid #fff5;
+        border-radius: 15px;
+        background: linear-gradient(#326342, #183b2c);
+        color: #fff;
+        font: 900 18px Nunito;
+        box-shadow: 0 5px 14px #0008;
+        touch-action: none;
+      }
+      .btn:active,
+      .btn.down {
+        transform: translateY(3px);
+        background: #2a8a52;
+      }
+      .btn.grab {
+        min-width: 120px;
+        background: linear-gradient(#ee5560, #b62e49);
+        border-color: #ffd878;
+      }
+      .btn.grab:active {
+        background: #8c2037;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: #0a1a15d9;
+        backdrop-filter: blur(8px);
+        transition: opacity 0.35s;
+      }
+      .overlay.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .card {
+        width: min(470px, 100%);
+        padding: 27px;
+        text-align: center;
+        border: 3px solid var(--gold);
+        border-radius: 27px;
+        background: linear-gradient(145deg, #276347, #18392f);
+        box-shadow:
+          0 24px 80px #000a,
+          0 0 35px #53d38733;
+        animation: in 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+      }
+      @keyframes in {
+        from {
+          transform: scale(0.7) translateY(40px);
+          opacity: 0;
+        }
+      }
+      .card h1 {
+        font: clamp(35px, 9vw, 56px)/0.96 Bungee;
+        color: var(--gold);
+        text-shadow: 0 5px #8b2d3a;
+        margin: 0;
+      }
+      .card p {
+        color: #e1f3e6;
+        line-height: 1.5;
+      }
+      .start {
+        border: 0;
+        border-radius: 14px;
+        padding: 13px 29px;
+        background: linear-gradient(#fff19a, #eab34a);
+        color: #34200d;
+        font: 900 19px Nunito;
+        box-shadow: 0 5px #9b562d;
+        cursor: pointer;
+      }
+      .start:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px #9b562d;
+      }
+      .tipcard {
+        font-size: 13px !important;
+        color: #aacdb4 !important;
+      }
+      @media (max-width: 600px) {
+        .logo {
+          font-size: 15px;
+        }
+        .stats {
+          gap: 4px;
+        }
+        .pill {
+          min-width: 54px;
+          padding: 5px 6px;
+        }
+        .pill b {
+          font-size: 15px;
+        }
+        .pill small {
+          font-size: 9px;
+        }
+        .message {
+          font-size: 12px;
+        }
+        .btn {
+          min-width: 48px;
+          padding: 13px 10px;
+        }
+        .btn.grab {
+          min-width: 92px;
+        }
+        .hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div class="hud">
+      <div>
+        <div class="top">
+          <div class="logo">SANTA'S<br />CLAWCADE</div>
+          <div class="stats">
+            <div class="pill" id="pt">
+              <small>TIME</small><b id="time">180</b>
+            </div>
+            <div class="pill"><small>STAGE</small><b id="stage">1/5</b></div>
+            <div class="pill"><small>TICKETS</small><b id="tickets">0</b></div>
+            <div class="pill"><small>BEST</small><b id="best">0</b></div>
+          </div>
+        </div>
+        <div class="goal"><i id="gbar"></i></div>
+      </div>
+      <div class="message fade" id="message"></div>
+      <div>
+        <div class="hint">
+          ◀ ▶ move · ▼ ▲ lower/lift · SPACE grab (auto-drops from the top) ·
+          SPACE again to release over the chute
+        </div>
+        <div class="controls">
+          <button class="btn" data-hold="ArrowLeft">◀</button
+          ><button class="btn" data-hold="ArrowDown">▼</button
+          ><button class="btn" data-hold="ArrowUp">▲</button
+          ><button class="btn" data-hold="ArrowRight">▶</button
+          ><button class="btn grab" id="grab">GRAB / DROP</button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <h1 id="title">SANTA'S<br />CLAW</h1>
+        <p id="copy">
+          Swing the claw over a Christmas toy, grab it and drop it down the
+          glowing prize chute. Clear five festive stages before time runs out!
+        </p>
+        <button class="start" id="start">START PLAYING</button>
+        <p class="tipcard">
+          ← → move · ↓ ↑ lower / lift · SPACE grab or release<br />Toys only
+          score when dropped down the chute. Watch for coal, bombs and wind!
+        </p>
+      </div>
+    </div>
+    <script src="./scripts/toy-claw-simulator.js"></script>
+  </body>
+</html>

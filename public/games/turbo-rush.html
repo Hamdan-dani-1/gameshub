@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Turbo Rush — Street Racer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overflow: hidden;
+        background: #1b2a52;
+        color: #fff;
+        font:
+          600 15px system-ui,
+          sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      canvas {
+        display: block;
+        touch-action: none;
+      }
+      #vig {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(ellipse, transparent 45%, #000c);
+        opacity: 0.3;
+      }
+      .panel {
+        position: fixed;
+        background: #08101ac4;
+        border: 1px solid #ffffff2b;
+        border-radius: 14px;
+        padding: 8px 14px;
+      }
+      #tl {
+        top: 10px;
+        left: 10px;
+      }
+      #tr {
+        top: 10px;
+        right: 10px;
+        width: 140px;
+      }
+      #tl b {
+        font-size: 24px;
+        color: #ffd34e;
+        display: block;
+      }
+      .bar {
+        height: 8px;
+        background: #fff2;
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 2px 0 6px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 100%;
+      }
+      #dash {
+        left: 50%;
+        bottom: 104px;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 170px;
+      }
+      #kmh {
+        font-size: 40px;
+        font-style: italic;
+      }
+      .ctl {
+        position: fixed;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        gap: 8px;
+      }
+      .ctl button {
+        width: 62px;
+        height: 70px;
+        border-radius: 18px;
+        border: 1px solid #fff5;
+        background: #08101ac4;
+        color: #fff;
+        font: 700 13px system-ui;
+        touch-action: none;
+      }
+      .ctl button:active {
+        background: #1878a0;
+      }
+      #msg {
+        position: fixed;
+        top: 24%;
+        width: 100%;
+        text-align: center;
+        font-size: 28px;
+        font-style: italic;
+        color: #ffd34e;
+        text-shadow: 0 3px 8px #000;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      #menu {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #050a14b8;
+        padding: 20px;
+        text-align: center;
+        z-index: 2;
+      }
+      #menu h1 {
+        font: italic 900 clamp(44px, 11vw, 84px)/1 system-ui;
+        color: #ffd34e;
+        text-shadow: 0 5px 0 #a8461d;
+      }
+      #menu p {
+        margin: 16px auto;
+        max-width: 380px;
+        line-height: 1.5;
+      }
+      #start {
+        font: 800 20px system-ui;
+        padding: 15px 38px;
+        border: 0;
+        border-radius: 40px;
+        background: #ffd34e;
+        color: #17202c;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="vig"></div>
+    <div class="panel" id="tl">
+      Score<b id="score">0</b><span id="best"></span>
+    </div>
+    <div class="panel" id="tr">
+      Car health
+      <div class="bar"><i id="hp" style="background: #4ee07a"></i></div>
+      Nitro
+      <div class="bar"><i id="ni" style="background: #4eeaff"></i></div>
+    </div>
+    <div class="panel" id="dash">
+      <span id="kmh">0</span> km/h
+      <div id="gear">Gear 1</div>
+      <div class="bar"><i id="rpm" style="background: #ff6a3d"></i></div>
+    </div>
+    <div class="ctl" style="left: 10px">
+      <button data-k="ArrowLeft">◀</button
+      ><button data-k="ArrowRight">▶</button>
+    </div>
+    <div class="ctl" style="right: 10px">
+      <button data-k="ArrowDown">Brake</button
+      ><button data-k="Space">Nitro</button
+      ><button data-k="ArrowUp">Gas</button>
+    </div>
+    <div id="msg"></div>
+    <div id="menu">
+      <div>
+        <h1 id="title">Turbo Rush</h1>
+        <p id="copy">
+          Hold gas, weave through highway traffic and pass close for bonus
+          points.<br />Arrows or WASD to drive, Space for nitro, P to pause, M
+          to mute.
+        </p>
+        <button id="start">Start engine</button>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./scripts/turbo-rush.js"></script>
+  </body>
+</html>
