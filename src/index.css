@@ -102,6 +102,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .game-card { overflow: hidden; min-width: 0; border: 1px solid #ffffff1c; border-radius: 15px; background: linear-gradient(145deg, #1b261f, #141c17); transition: transform .2s, border-color .2s, box-shadow .2s; }
 .game-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--game-accent) 65%, transparent); box-shadow: 0 14px 34px #0003; }
 .game-card-art { position: relative; display: grid; height: 140px; overflow: hidden; place-items: center; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--game-accent) 20%, #1c2a21), #17201a 72%); }
+.game-card-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .game-card-art::before, .game-card-art::after { position: absolute; width: 115px; height: 55px; border: 1px solid color-mix(in srgb, var(--game-accent) 24%, transparent); border-radius: 50%; content: ''; transform: rotate(-26deg); }
 .game-card-art::after { width: 145px; height: 75px; transform: rotate(28deg); }
 .game-card-art span { position: relative; z-index: 1; font-size: 60px; filter: drop-shadow(0 10px 15px #0007); transition: transform .2s; }
@@ -231,4 +232,45 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+:root {
+  --bg: #0c0c18;
+  --panel: #171725;
+  --panel-raised: #202034;
+  --mint: #b633ff;
+  --orange: #19d7ff;
+}
+body { background: var(--bg); }
+.site-shell, .game-page { background: radial-gradient(ellipse at 72% 12%, #24123a 0, transparent 31%), var(--bg); }
+.brand { gap: 0; }
+.brand > .brand-icon, .brand > span { display: none; }
+.brand-logo { display: block; width: 155px; height: auto; object-fit: contain; }
+.splash-brand .brand-logo { width: 140px; }
+.site-footer .brand-logo { width: 135px; }
+.compact-brand .brand-logo { width: 120px; }
+.seo-intro { max-width: 760px; margin-top: 44px; padding-top: 25px; border-top: 1px solid #ffffff17; }
+.seo-intro h2 { margin: 0 0 9px; color: #e9e7f3; font-family: var(--display); font-size: 20px; letter-spacing: -.025em; }
+.seo-intro p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.site-footer { flex-wrap: wrap; }
+.footer-credit { display: grid; gap: 5px; color: #9ca89f; font-size: 10px; }
+.footer-credit a { color: #d48aff; font-weight: 700; }
+.footer-credit a:hover { color: #19d7ff; }
+.site-footer p, .site-footer > a:last-child { font-size: 10px; }
+.button-primary { color: #130d1c; }
+.button-outline:hover { border-color: #b633ff80; background: #b633ff10; }
+.hero-game-icon { background: radial-gradient(circle at 33% 25%, color-mix(in srgb, var(--game-accent) 42%, #25223b), #171626 68%); }
+.orbit-two { border-color: #b633ff38; }
+.ticker { background: #b633ff0a; }
+.game-card { background: linear-gradient(145deg, #1b1a2b, #141320); }
+.game-card-art { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--game-accent) 20%, #1c1b31), #171626 72%); }
+.search-box:focus-within { border-color: #b633ff82; }
+.filter-chip:hover { border-color: #b633ff66; }
+@media (max-width: 640px) {
+  .brand-logo { width: 132px; }
+  .site-footer .brand-logo { width: 115px; }
+  .compact-brand .brand-logo { width: 110px; }
+  .footer-credit { order: 3; width: 100%; }
+  .site-footer p { order: 4; }
+  .site-footer > a:last-child { margin-left: auto; }
 }

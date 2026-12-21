@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="title">
+  <title id="title">PlayArena</title>
+  <defs>
+    <linearGradient id="arena" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff21e8"/>
+      <stop offset=".52" stop-color="#a721ff"/>
+      <stop offset="1" stop-color="#4c46ff"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8b25ff"/>
+      <stop offset=".58" stop-color="#18ccff"/>
+      <stop offset="1" stop-color="#26e8ff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M176 85c9-32 25-47 48-42l38 8c15-10 33-15 52-15s37 5 52 15l38-8c23-5 39 10 48 42l14 42c6 19-12 32-28 20l-38-29H228l-38 29c-16 12-34-1-28-20z" fill="#101124" stroke="#f8f8ff" stroke-width="8"/>
+  <path d="M240 74h23v23h-23zm-23 23h23v23h-23zm23 23h23v23h-23zm23-23h23v23h-23z" fill="#f9f9ff" stroke="#15152a" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="393" cy="85" r="11" fill="#18cfff"/><circle cx="419" cy="105" r="11" fill="#ff348c"/>
+  <circle cx="393" cy="125" r="11" fill="#ffbd24"/><circle cx="367" cy="105" r="11" fill="#16e0b6"/>
+  <path d="M280 12 298 37l-17 8 24 12 9-18 11 18 23-12-17-8 17-25-34 7z" fill="url(#arena)" stroke="#ff57f0" stroke-width="3" filter="url(#glow)"/>
+  <path d="M156 116C244 159 401 145 503 75 429 166 267 180 161 144" fill="none" stroke="url(#orbit)" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
+  <text x="310" y="174" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="68" font-style="italic" font-weight="900" letter-spacing="-5" paint-order="stroke" stroke="#101124" stroke-width="12" stroke-linejoin="round"><tspan fill="#fbfbff">Play</tspan><tspan fill="url(#arena)">Arena</tspan></text>
+</svg>

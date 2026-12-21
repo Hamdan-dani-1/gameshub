@@ -156,3 +156,19 @@
 @media (prefers-reduced-motion: reduce) {
   .splash-screen *, .splash-screen *::before, .splash-screen *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.splash-screen {
+  background: radial-gradient(ellipse at 21% 80%, #281347 0, transparent 39%),
+    radial-gradient(ellipse at 85% 20%, #17244b 0, transparent 40%), #0c0c18;
+}
+.splash-frame { border-color: #d9d7ff20; background: linear-gradient(135deg, #201a31ed, #121321f2 66%); }
+.splash-header-note i, .splash-eyebrow span { background: #b633ff; box-shadow: 0 0 12px #b633ff; }
+.splash-orbit { border-color: #b633ff38; }
+.splash-orbit-b { border-color: #19d7ff38; }
+.splash-eyebrow, .splash-copy h1 span, .splash-loading-row b, .splash-footer > span b, .splash-skip span { color: #c45dff; }
+.splash-spinner { border-top-color: #c45dff; }
+.splash-progress span { background: linear-gradient(90deg, #7c37ef, #23d7ff); box-shadow: 0 0 12px #b633ff8a; }
+.splash-machine { border-color: #d4e5ca75; background: linear-gradient(145deg, #293052, #20203a 55%, #161628); }
+.machine-screen { border-color: #0c0c18; background: radial-gradient(circle at 50% 45%, #304c86, #1b213d 70%); }
+.machine-screen::before { border-color: #b633ff55; }
+.machine-screen::after { border-color: #19d7ff55; }

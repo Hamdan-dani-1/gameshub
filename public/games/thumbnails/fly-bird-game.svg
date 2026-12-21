@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 383">
+  <defs>
+    <linearGradient id="sky" y2="1"><stop stop-color="#79c9ff"/><stop offset="1" stop-color="#adeaff"/></linearGradient>
+    <linearGradient id="hill" y2="1"><stop stop-color="#a5f47a"/><stop offset="1" stop-color="#48ca64"/></linearGradient>
+  </defs>
+  <rect width="474" height="383" fill="url(#sky)"/>
+  <path d="M0 207 58 185l47-18 38 12 55-22 52 23 50-25 54 24 60-28 60 29v91H0z" fill="#63dc82"/>
+  <path d="M0 228q47-55 101-23 38-47 92-8 60-57 117-4 66-50 164 6v184H0z" fill="url(#hill)"/>
+  <path d="M0 260 138 383H0zm474 4L324 383h150z" fill="#cdf875" opacity=".85"/><path d="M0 309 89 383H0zm474 0-91 74h91z" fill="#b1ed62"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="53" cy="82" rx="35" ry="10"/><ellipse cx="76" cy="76" rx="23" ry="12"/><ellipse cx="400" cy="87" rx="29" ry="9"/><ellipse cx="421" cy="82" rx="22" ry="11"/><ellipse cx="149" cy="126" rx="24" ry="8"/></g>
+  <g font-family="monospace" font-weight="900" text-anchor="middle" stroke="#32204a" stroke-width="9" paint-order="stroke"><text x="237" y="122" font-size="43" fill="#ffdc48" letter-spacing="-4">FLY BIRD</text><text x="237" y="166" font-size="39" fill="#35e1ec" letter-spacing="-5">GAME</text></g>
+  <g transform="translate(138 198)"><ellipse cx="0" cy="0" rx="17" ry="12" fill="#ffd836" stroke="#9b6421" stroke-width="3"/><path d="M-4-3q-19-8-17 8l16 2z" fill="#ffa72e"/><circle cx="7" cy="-5" r="4" fill="#fff"/><circle cx="8" cy="-5" r="2" fill="#1a1c2e"/><path d="m15 1 14 4-14 5z" fill="#ff7a29"/></g>
+  <g font-family="monospace" text-anchor="middle" font-weight="900" fill="#fff" stroke="#294066" stroke-width="3" paint-order="stroke"><text x="237" y="239" font-size="14">TAP / CLICK / SPACE TO FLAP</text><text x="237" y="282" fill="#ffe33b" stroke="#49334a" font-size="16">TAP TO START</text></g>
+  <g fill="#fff" font-family="Arial" font-size="8" font-weight="700" text-anchor="middle"><text x="238" y="319">ENDLESS FLIGHT · THREE WORLDS · BONUS GOLDEN RINGS</text><text x="238" y="331">DODGE THE PIPES AND CHASE YOUR BEST SCORE</text></g>
+  <rect x="426" y="7" width="39" height="43" rx="9" fill="#fff4d9" stroke="#302047" stroke-width="4"/><path d="M438 20h8l9-8v27l-9-8h-8z" fill="#25253d"/><path d="m458 19q10 7 0 14" fill="none" stroke="#26b6df" stroke-width="3"/>
+</svg>

@@ -46,9 +46,10 @@ function HomePage() {
       </div>
 
       <header className="site-header">
-        <a className="brand" href="#/" aria-label="Arcade Club home">
+        <a className="brand" href="#/" aria-label="PlayArena home">
+          <img className="brand-logo" src="/playarena-logo.svg" alt="PlayArena" width="155" height="48" />
           <span className="brand-icon" aria-hidden="true">✦</span>
-          <span>ARCADE<span className="brand-accent"> CLUB</span></span>
+          <span>Play<span className="brand-accent">Arena</span></span>
         </a>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="#games">Games</a>
@@ -70,10 +71,10 @@ function HomePage() {
           }}
         >
           <div className="hero-copy" key={featuredGame.id}>
-            <p className="eyebrow"><span className="status-dot" /> THE ARCADE IS OPEN</p>
-            <p className="hero-kicker">A little play goes a long way</p>
-            <h1>Pick a game.<br /><span>Make it a good one.</span></h1>
-            <p className="hero-description">Quick games, high scores, and a reason to take five. Choose your next favorite.</p>
+            <p className="eyebrow"><span className="status-dot" /> PLAYARENA IS OPEN</p>
+            <p className="hero-kicker">Free online games, ready when you are</p>
+            <h1>Pick a game.<br /><span>Jump in and play.</span></h1>
+            <p className="hero-description">Play free browser games with no download. Find a quick puzzle, action challenge, or skill game and start your next round.</p>
             <div className="hero-actions">
               <a className="button button-primary" href={`#/games/${featuredGame.id}`}>
                 Play {featuredGame.title} <span aria-hidden="true">→</span>
@@ -159,7 +160,9 @@ function HomePage() {
                   key={game.id}
                   style={{ '--game-accent': game.accent }}
                 >
-                  <div className="game-card-art" aria-hidden="true"><span>{game.emoji}</span></div>
+                  <div className="game-card-art" aria-hidden="true">
+                    {game.thumbnail ? <img src={game.thumbnail} alt="" loading="lazy" /> : <span>{game.emoji}</span>}
+                  </div>
                   <div className="game-card-copy">
                     <div className="game-card-title-row">
                       <h3>{game.title}</h3>
@@ -181,15 +184,25 @@ function HomePage() {
               </button>
             </div>
           )}
+
+          <div className="seo-intro">
+            <h2>Free browser games to play online</h2>
+            <p>Play free online games on PlayArena, straight in your browser with no download or sign-up. Choose from quick action games, colorful puzzle games, and skill challenges on desktop, tablet, or mobile.</p>
+          </div>
         </section>
       </main>
 
       <footer className="site-footer wrap">
         <a className="brand" href="#/">
+          <img className="brand-logo" src="/playarena-logo.svg" alt="PlayArena" width="135" height="42" />
           <span className="brand-icon" aria-hidden="true">✦</span>
-          <span>ARCADE<span className="brand-accent"> CLUB</span></span>
+          <span>Play<span className="brand-accent">Arena</span></span>
         </a>
         <p>Pick a game, take a break, have fun.</p>
+        <div className="footer-credit">
+          <span>© 2026 PlayArena</span>
+          <span>Developed by <a href="https://www.hashtagmedia.ae" target="_blank" rel="noopener noreferrer">Team Hashtag Media</a></span>
+        </div>
         <a href="#games">Back to games ↑</a>
       </footer>
     </div>

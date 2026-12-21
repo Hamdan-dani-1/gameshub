@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 383">
+  <defs>
+    <linearGradient id="bg" y2="1"><stop stop-color="#25282c"/><stop offset="1" stop-color="#090b0c"/></linearGradient>
+    <linearGradient id="steel" y2="1"><stop stop-color="#f4f7f6"/><stop offset=".35" stop-color="#9da5a6"/><stop offset=".7" stop-color="#e7ebeb"/><stop offset="1" stop-color="#394246"/></linearGradient>
+    <linearGradient id="pink" y2="1"><stop stop-color="#ffa2b6"/><stop offset="1" stop-color="#bb5370"/></linearGradient>
+    <linearGradient id="mint" y2="1"><stop stop-color="#a5f4da"/><stop offset="1" stop-color="#368875"/></linearGradient>
+  </defs>
+  <rect width="516" height="383" fill="url(#bg)"/>
+  <g fill="#e5e8ea" font-family="Arial,sans-serif" font-weight="800"><text x="17" y="37" font-size="20">NUT SORT 3D</text><text x="116" y="78" font-size="16">Merge matching nuts into <tspan fill="#ff5e83">Master Nuts</tspan></text><text x="103" y="141" font-size="12" fill="#aeb5bb">MOVES 0　·　3 COLORS ×4　·　 BEST 1　·　SCORE 0</text></g>
+  <rect x="70" y="101" width="350" height="9" rx="5" fill="#060708" stroke="#777b80"/><rect x="72" y="103" width="193" height="5" rx="3" fill="#ff5d8d"/>
+  <g fill="url(#steel)"><rect x="83" y="164" width="14" height="127" rx="7"/><rect x="243" y="164" width="14" height="127" rx="7"/><rect x="403" y="164" width="14" height="127" rx="7"/></g>
+  <g stroke="#293034" stroke-width="2"><path d="M54 236h74l-6 13H60z" fill="url(#pink)"/><path d="M54 263h74l-6 13H60z" fill="url(#pink)"/><path d="M214 236h74l-6 13h-62z" fill="url(#pink)"/><path d="M214 263h74l-6 13h-62z" fill="url(#mint)"/><path d="M374 210h74l-6 13h-62z" fill="url(#mint)"/><path d="M374 237h74l-6 13h-62z" fill="url(#mint)"/><path d="M374 264h74l-6 13h-62z" fill="#eed782"/></g>
+  <g fill="#111518"><ellipse cx="91" cy="243" rx="13" ry="6"/><ellipse cx="91" cy="270" rx="13" ry="6"/><ellipse cx="251" cy="243" rx="13" ry="6"/><ellipse cx="251" cy="270" rx="13" ry="6"/><ellipse cx="411" cy="217" rx="13" ry="6"/><ellipse cx="411" cy="244" rx="13" ry="6"/><ellipse cx="411" cy="271" rx="13" ry="6"/></g>
+  <g fill="url(#steel)"><rect x="54" y="286" width="74" height="8" rx="4"/><rect x="214" y="286" width="74" height="8" rx="4"/><rect x="374" y="286" width="74" height="8" rx="4"/></g>
+  <g font-family="Arial" font-size="11" font-weight="700" fill="#f4f5f7"><rect x="85" y="337" width="78" height="37" rx="12" fill="#303438" stroke="#71787c"/><text x="100" y="360">↶ UNDO</text><rect x="171" y="337" width="68" height="37" rx="12" fill="#303438" stroke="#71787c"/><text x="185" y="360">✦ HINT</text><rect x="247" y="337" width="94" height="37" rx="12" fill="#303438" stroke="#71787c"/><text x="260" y="360">↻ RESTART</text><rect x="350" y="337" width="81" height="37" rx="12" fill="#ef5d84" stroke="#ffb4c6"/><text x="363" y="360">Ⅱ PAUSE</text></g>
+</svg>

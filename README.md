@@ -1,6 +1,6 @@
-# Arcade Club
+# PlayArena
 
-Arcade Club is a React and Vite game hub for eight standalone browser games. The React app owns the catalogue, search and category filters, featured carousel, hash-based navigation, and shared game player. Each game runs in an isolated iframe. Its page and gameplay logic are kept in separate files under `public/games/`.
+PlayArena is a React and Vite game hub for eight standalone browser games. The React app owns the catalogue, search and category filters, featured carousel, hash-based navigation, and shared game player. Each game runs in an isolated iframe. Its page and gameplay logic are kept in separate files under `public/games/`.
 
 ## Run locally
 

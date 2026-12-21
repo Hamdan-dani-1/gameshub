@@ -34,9 +34,10 @@ function SplashScreen({ onFinish }) {
       <div className="splash-grain" aria-hidden="true" />
       <div className="splash-frame">
         <header className="splash-header">
-          <a className="brand splash-brand" href="#/" tabIndex={-1}>
+          <a className="brand splash-brand" href="#/" tabIndex={-1} aria-label="PlayArena home">
+            <img className="brand-logo" src="/playarena-logo.svg" alt="PlayArena" width="140" height="44" />
             <span className="brand-icon" aria-hidden="true">✦</span>
-            <span>ARCADE<span className="brand-accent"> CLUB</span></span>
+            <span>Play<span className="brand-accent">Arena</span></span>
           </a>
           <span className="splash-header-note"><i /> YOUR MINI BREAK STARTS HERE</span>
         </header>
@@ -49,7 +50,7 @@ function SplashScreen({ onFinish }) {
             <span className="splash-star splash-star-b">✧</span>
             <span className="splash-star splash-star-c">✦</span>
             <div className="splash-machine">
-              <div className="machine-top"><span>ARCADE CLUB</span><i>★ ★ ★</i></div>
+              <div className="machine-top"><span>PLAYARENA</span><i>★ ★ ★</i></div>
               <div className="machine-screen">
                 <span className="machine-game-icon">🎮</span>
                 <span className="machine-spark">✦</span>
@@ -62,7 +63,7 @@ function SplashScreen({ onFinish }) {
           </div>
 
           <div className="splash-copy">
-            <p className="splash-eyebrow"><span /> WELCOME TO YOUR ARCADE</p>
+            <p className="splash-eyebrow"><span /> WELCOME TO PLAYARENA</p>
             <h1 id="splash-title">PLAY.<br />PAUSE.<br /><span>REPEAT.</span></h1>
             <p className="splash-description" id="splash-description">Pick a game. Chase a high score.<br />Make this little break yours.</p>
             <div className="splash-loading-row" role="status" aria-live="polite">
