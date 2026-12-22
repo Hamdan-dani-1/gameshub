@@ -7,10 +7,10 @@ function GamePage({ game }) {
         <a className="back-link" href="#/" aria-label="Back to all games">
           <span aria-hidden="true">←</span> All games
         </a>
-        <a className="brand compact-brand" href="#/" aria-label="PlayArena home">
-          <img className="brand-logo" src="/playarena-logo.svg" alt="PlayArena" width="120" height="38" />
+        <a className="brand compact-brand" href="#/" aria-label="ArcadNest home">
+          <img className="brand-logo" src="/arcadnest-logo.svg" alt="ArcadNest" width="120" height="38" />
           <span className="brand-icon" aria-hidden="true">✦</span>
-          <span>Play<span className="brand-accent">Arena</span></span>
+          <span>Arcad<span className="brand-accent">Nest</span></span>
         </a>
         <span className="playing-indicator"><i /> PLAYING</span>
       </header>

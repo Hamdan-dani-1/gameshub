@@ -1,6 +1,6 @@
-# PlayArena
+# ArcadNest
 
-PlayArena is a React and Vite game hub for eight standalone browser games. The React app owns the catalogue, search and category filters, featured carousel, hash-based navigation, and shared game player. Each game runs in an isolated iframe. Its page and gameplay logic are kept in separate files under `public/games/`.
+ArcadNest is a React and Vite game hub for eight standalone browser games. The React app owns the catalogue, search and category filters, featured carousel, hash-based navigation, and shared game player. Each game runs in an isolated iframe. Its page and gameplay logic are kept in separate files under `public/games/`.
 
 ## Run locally
 
@@ -32,4 +32,4 @@ src/index.css        Shared responsive design system
 ```
 
 The games retain their existing controls, score storage, and rendering loops. Some game documents load Three.js and fonts from their current external CDN URLs.
-"# gameshub" 
+"# ArcadNest" 

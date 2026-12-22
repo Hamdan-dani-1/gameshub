@@ -24,11 +24,11 @@ function App() {
 
   useEffect(() => {
     const title = selectedGame
-      ? `${selectedGame.title} Online | PlayArena`
-      : 'PlayArena | Free Online Games, No Download'
+      ? `${selectedGame.title} Online | ArcadNest`
+      : 'ArcadNest | Free Online Games, No Download'
     const description = selectedGame
-      ? `${selectedGame.description} Play this free ${selectedGame.category.toLowerCase()} browser game on PlayArena, with no download needed.`
-      : 'Play free online games on PlayArena. Enjoy action games, puzzle games, and skill challenges in your browser with no download or sign-up.'
+      ? `${selectedGame.description} Play this free ${selectedGame.category.toLowerCase()} browser game on ArcadNest, with no download needed.`
+      : 'Play free online games on ArcadNest. Enjoy action games, puzzle games, and skill challenges in your browser with no download or sign-up.'
 
     document.title = title
     let metaDescription = document.querySelector('meta[name="description"]')
